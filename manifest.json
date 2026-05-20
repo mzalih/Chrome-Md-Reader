@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Local Markdown Viewer",
+  "version": "1.0",
+  "description": "Renders local .md files as HTML.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "file:///*",
+        "http://*/*.md",
+        "https://*/*.md"
+      ],
+      "js": ["marked.min.js", "mermaid.min.js", "content.js"],
+      "css": ["styles.css"]
+    }
+  ]
+}
